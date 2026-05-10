@@ -1,0 +1,19 @@
+services:
+  backend_api:
+    container_name: backend_api
+    hostname: backend_shop_api
+    ports:
+      - "1111:2222"
+    build:
+      dockerfile: Dockerfile
+      context: ./backend
+    restart: always
+    command: uv run python main.py runserver 0.0.0.0:2222
+    volumes:
+      - ./backend/app:/app
+    networks:
+      - main_network
+
+networks:
+  main_network:
+    driver: bridge
